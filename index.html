@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suiter Studio</title>
+<meta name="description" content="Where everything on Suiter Stays gets made: posts, stories, funnels, and guidebooks.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./suiter-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --coral:#F04452; --ink:#202B2D; --porcelain:#F7F6F1; --mint:#63D2B6;
+    --sea:#DDF3EC; --sand:#D7C5A8; --card:#ffffff;
+    --muted:rgba(32,43,45,.62); --line:rgba(32,43,45,.10);
+    --shadow:0 12px 32px rgba(32,43,45,.10);
+    --radius:22px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:var(--porcelain); color:var(--ink);
+    min-height:100dvh;
+  }
+  h1,h2,h3,.display{font-family:Montserrat,Inter,ui-sans-serif,sans-serif;font-weight:600;letter-spacing:.01em}
+  button{font:inherit;cursor:pointer}
+  input,select,textarea{font:inherit}
+  .screen{display:none;min-height:100dvh;flex-direction:column;align-items:center;justify-content:flex-start;padding:28px 20px 40px}
+  .screen.active{display:flex}
+  .wrap{width:100%;max-width:430px;margin:0 auto}
+  .topbar{width:100%;max-width:430px;display:flex;align-items:center;gap:10px;margin-bottom:18px}
+  .backbtn{border:1px solid var(--line);background:var(--card);border-radius:999px;width:40px;height:40px;font-size:18px;line-height:1;color:var(--ink)}
+  .logo{display:flex;align-items:center;gap:10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+  .center{text-align:center}
+  .muted{color:var(--muted)}
+  .small{font-size:13px}
+  .btn{display:block;width:100%;border:none;border-radius:999px;padding:15px 20px;font-weight:600;font-size:16px;background:var(--coral);color:#fff;box-shadow:0 8px 20px rgba(240,68,82,.28);text-align:center;text-decoration:none}
+  .btn.secondary{background:var(--sea);color:var(--ink);box-shadow:none}
+  .btn.ghost{background:transparent;color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+  .btn.outline{background:transparent;color:var(--coral);box-shadow:none;border:2px solid var(--coral)}
+  .btn:disabled{opacity:.55;cursor:default}
+  .stack{display:flex;flex-direction:column;gap:12px}
+  label.f{display:block;margin:14px 0 6px;font-size:13px;font-weight:600}
+  input.f,select.f,textarea.f{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:#fff;font-size:16px}
+  textarea.f{min-height:90px;resize:vertical}
+  .avatar{width:56px;height:56px;border-radius:50%;background:var(--coral);color:#fff;display:flex;align-items:center;justify-content:center;font-family:Montserrat,sans-serif;font-weight:700;font-size:22px;flex:0 0 auto}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .chip{background:var(--sea);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:600}
+  .menuitem{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow)}
+  .menuitem b{font-family:Montserrat,sans-serif;font-size:15px;display:block}
+  .menuitem span{color:var(--muted);font-size:13px}
+  .menuitem .chev{margin-left:auto;color:var(--muted);font-size:18px}
+  .menuitem .grow{flex:1}
+  .pill{display:inline-block;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:600;background:var(--sea)}
+  .empty{padding:26px 10px;text-align:center;color:var(--muted)}
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:var(--ink);color:#fff;border-radius:999px;padding:11px 18px;font-size:14px;display:none;max-width:90vw;text-align:center;z-index:50}
+  a{color:var(--coral)}
+  .homhead{display:flex;align-items:center;gap:12px}
+  .homhead .grow{flex:1}
+  .homhead b{font-family:Montserrat,sans-serif;font-size:17px;display:block}
+  .homhead span{color:var(--muted);font-size:13px}
+  .minibtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;color:var(--ink)}
+  .minibtn.on{background:var(--coral);border-color:var(--coral);color:#fff}
+  .tglrow{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+  .tglrow:last-child{border-bottom:none}
+  .tglrow .grow{flex:1}
+  .tglrow b{display:block;font-size:15px}
+  .tglrow span{color:var(--muted);font-size:13px}
+  .tgl{width:52px;height:30px;border-radius:999px;background:#ddd6c4;border:none;position:relative;flex:0 0 auto;padding:0}
+  .tgl i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s;display:block}
+  .tgl.on{background:var(--coral)}
+  .tgl.on i{left:25px}
+  /* Landing and login backdrop (same pattern as the sibling shells) */
+  .screen{position:relative;z-index:1}
+  .backdrop{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s}
+  body.has-backdrop .backdrop{opacity:1;visibility:visible;transition:opacity .6s ease}
+  .backdrop-scale{position:absolute;inset:-6%;filter:blur(7px) saturate(.9);-webkit-filter:blur(7px) saturate(.9)}
+  .backdrop-track{display:flex;flex-direction:column;animation:bd-scroll 95s linear infinite;animation-play-state:paused;will-change:transform}
+  body.has-backdrop .backdrop-track{animation-play-state:running}
+  @keyframes bd-scroll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+  .backdrop-wash{position:absolute;inset:0;background:linear-gradient(180deg,rgba(247,246,241,.68),rgba(247,246,241,.84))}
+  .backdrop .screen{display:flex;min-height:0;justify-content:flex-start;padding:30px 20px}
+  .float-card{background:rgba(255,255,255,.96);box-shadow:0 24px 48px rgba(32,43,45,.16)}
+  @media (prefers-reduced-motion: reduce){
+    .backdrop-track{animation:none}
+  }
+  /* Studio demo toolbox: circular tools and a drop canvas */
+  .toolbox{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:6px 0 14px}
+  .toolchip{width:64px;text-align:center;background:none;border:none;padding:0}
+  .toolchip .circ{width:52px;height:52px;margin:0 auto 5px;border-radius:50%;background:var(--sea);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:23px;box-shadow:var(--shadow);touch-action:none;user-select:none;-webkit-user-select:none}
+  .toolchip.dragging .circ{background:var(--mint)}
+  .toolchip span{font-size:11px;font-weight:600;color:var(--muted);display:block}
+  .democanvas{border:2px dashed var(--line);border-radius:18px;min-height:86px;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--porcelain)}
+  .democanvas.over{border-color:var(--coral)}
+  .demoblock{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center}
+  /* Post builder */
+  .segrow{display:flex;gap:8px;flex-wrap:wrap}
+  .vibepick{display:flex;gap:8px;flex-wrap:wrap}
+  .vibepick .pick{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600;color:var(--ink)}
+  .vibepick .pick.on{background:var(--coral);border-color:var(--coral);color:#fff}
+  .vibepick .pick.sweeter.on{background:var(--coral)}
+  .mediastrip{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 10px}
+  .mtile{position:relative;flex:0 0 auto;width:104px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--porcelain);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+  .mtile.dragging{opacity:.75;cursor:grabbing;z-index:3;box-shadow:var(--shadow)}
+  .mtile .thumb{height:74px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#fff}
+  .mtile .thumb img,.mtile .thumb video{width:100%;height:100%;object-fit:cover;display:block}
+  .mtile .thumb .glyph{font-size:26px}
+  .mtile .cap{font-size:11px;font-weight:600;padding:5px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mtile .kind{position:absolute;top:5px;left:5px;background:rgba(32,43,45,.78);color:#fff;border-radius:999px;padding:2px 7px;font-size:10px;font-weight:700}
+  .mtile .mrow{display:flex;gap:4px;padding:0 6px 7px}
+  .mtile .mrow button{flex:1;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:12px;padding:4px 0;line-height:1}
+  .libstrip{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 4px}
+  .libitem{flex:0 0 auto;width:76px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;padding:0;text-align:left}
+  .libitem .thumb{height:52px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#fff}
+  .libitem .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .libitem .cap{font-size:10px;font-weight:600;padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .swatches{display:flex;gap:10px;flex-wrap:wrap}
+  .swatch{width:46px;height:46px;border-radius:14px;border:2px solid transparent;padding:0}
+  .swatch.on{border-color:var(--ink)}
+  .previewcard{border:1px solid var(--line);border-radius:18px;padding:16px;background:#fff}
+  .previewcard .pmedia{border-radius:14px;overflow:hidden;margin-bottom:10px}
+  .previewcard .pframe{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;text-align:center;padding:20px 14px;min-height:110px}
+  .previewcard .pframe .cap{font-family:Montserrat,sans-serif;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+  .previewcard .pframe .cap.headline{font-size:21px}
+  .previewcard .pframe .cap.body{font-size:15px}
+  .previewcard .pstrip{display:flex;gap:8px;overflow-x:auto}
+  .previewcard .pstrip .pmedia{flex:0 0 78%;margin-bottom:0}
+  .previewcard img.pimg,.previewcard video.pimg{width:100%;height:150px;object-fit:cover;display:block}
+  .dots{display:flex;gap:6px;justify-content:center;margin:14px 0}
+  .dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+  .dots i.on{background:var(--coral)}
+  .storypage{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;background:#fff}
+  .draftrow{display:flex;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow);align-items:center}
+  .draftrow b{font-family:Montserrat,sans-serif;font-size:15px;display:block}
+  .draftrow span{color:var(--muted);font-size:13px}
+  .draftrow .grow{flex:1}
+</style>
+</head>
+<body>
+
+<!-- Brand lockup: transparent SVG render of the kit artwork (traced from
+     SuiterStays_logo.png; see the Feeds shell and BACKDROP-PASS-REPORT.md).
+     Defined once here, placed with <use> on the demo and login screens. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="suiter-lockup">
+      <path d="M603 187L540 254L479 187L387 251L387 407L539 531L692 407L692 251Z M540 278L561 301L540 322L519 302Z M474 208L529 266L497 302L540 344L583 302L551 266L604 208L676 258L676 401L540 512L403 401L403 259Z" fill="#FF0000" fill-rule="evenodd"/>
+      <path d="M398 659L409 672L454 670L495 658L522 669L540 672L562 669L583 658L619 669L671 672L682 660L541 547Z M430 655L539 567L650 655L612 652L573 635L573 646L569 650L550 656L534 656L515 651L507 646L508 635L471 651L451 655Z" fill="#2F312E" fill-rule="evenodd"/>
+      <text x="208" y="810" font-family="Montserrat, Inter, sans-serif" font-weight="600" font-size="114" textLength="663" lengthAdjust="spacingAndGlyphs"><tspan fill="#FF0000">Suiter</tspan><tspan fill="#202B2D">Stays</tspan></text>
+      <text x="202" y="882" font-family="Montserrat, Inter, sans-serif" font-weight="500" font-size="51" fill="#202B2D" textLength="128" lengthAdjust="spacingAndGlyphs">Work</text>
+      <text x="392" y="882" font-family="Montserrat, Inter, sans-serif" font-weight="500" font-size="51" fill="#202B2D" textLength="237" lengthAdjust="spacingAndGlyphs">Vacation</text>
+      <text x="692" y="882" font-family="Montserrat, Inter, sans-serif" font-weight="500" font-size="51" fill="#202B2D" textLength="186" lengthAdjust="spacingAndGlyphs">Explore</text>
+      <path d="M12 20.7C6.4 16.9 2.5 13.2 2.5 8.9 2.5 5.8 4.9 3.5 7.7 3.5c1.7 0 3.3.8 4.3 2.1.9-1.3 2.6-2.1 4.3-2.1 2.8 0 5.2 2.3 5.2 5.4 0 4.3-3.9 8-9.5 11.8z" fill="#FF0000" transform="translate(352 856) scale(0.875 0.917)"/>
+      <path d="M12 20.7C6.4 16.9 2.5 13.2 2.5 8.9 2.5 5.8 4.9 3.5 7.7 3.5c1.7 0 3.3.8 4.3 2.1.9-1.3 2.6-2.1 4.3-2.1 2.8 0 5.2 2.3 5.2 5.4 0 4.3-3.9 8-9.5 11.8z" fill="#FF0000" transform="translate(651 856) scale(0.833 0.917)"/>
+    </g>
+  </defs>
+</svg>
+
+<!-- Screen: the public demo (the one logged-out surface on Studio).
+     Bare bones on purpose: a taste of the toolbox and the drag, and
+     one job, which is to convince the visitor to create an account.
+     Account creation runs through Feeds, like everywhere else. -->
+<section class="screen" id="scr-demo">
+  <div class="wrap">
+    <div class="card float-card">
+      <div class="logo" style="justify-content:center;margin-bottom:8px">
+        <svg viewBox="195 172 690 738" role="img" aria-label="Suiter Stays" style="height:130px;width:122px;display:block"><use href="#suiter-lockup"/></svg>
+      </div>
+      <h1 class="center" style="font-size:24px;margin:4px 0 6px">Suiter Studio</h1>
+      <p class="center muted" style="margin:0 0 18px">Where everything on Suiter Stays gets made. Try the toolbox: tap a tool, or drag it onto the canvas.</p>
+      <div class="toolbox" id="demo-tools"></div>
+      <div class="democanvas" id="demo-canvas">
+        <p class="small muted center" id="demo-empty" style="margin:8px 0">Your canvas is empty. Add a block to feel how Studio builds.</p>
+      </div>
+      <p class="center small muted" style="margin:16px 0 18px">This is only a taste. The real Studio, with your posts, stories, funnels, and guidebooks, starts with a free account.</p>
+      <div class="stack">
+        <a class="btn" id="demo-create" href="https://feeds.suiterstays.com">Create account</a>
+        <button class="btn outline" id="demo-login">Login</button>
+      </div>
+      <p class="center small muted" id="mode-note" style="margin:14px 0 0"></p>
+    </div>
+  </div>
+</section>
+
+<!-- Screen: login (Studio is logged-in only; the demo above is the
+     single public exception) -->
+<section class="screen" id="scr-login">
+  <div class="wrap">
+    <div class="topbar"><button class="backbtn" data-back="scr-demo" aria-label="Back">&#8592;</button></div>
+    <div class="card float-card">
+      <h2 style="margin:0 0 4px">Welcome back</h2>
+      <p class="muted small" style="margin:0">Log in with the same email and password you use on every Suiter Stays surface.</p>
+      <label class="f" for="li-email">Email</label>
+      <input class="f" id="li-email" type="email" autocomplete="email" placeholder="you@example.com">
+      <label class="f" for="li-pass">Password</label>
+      <input class="f" id="li-pass" type="password" autocomplete="current-password" placeholder="Your password">
+      <div style="height:18px"></div>
+      <button class="btn" id="li-go">Log in</button>
+      <p class="small muted center" style="margin:14px 0 0">New here? Accounts are created on Feeds, then every surface opens with the same login. <a href="https://feeds.suiterstays.com">Create an account</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- Screen: the workbench home. One question: what are you creating? -->
+<section class="screen" id="scr-home">
+  <div class="wrap">
+    <div class="homhead" style="margin-bottom:18px">
+      <div class="avatar" id="home-avatar">S</div>
+      <div class="grow">
+        <b id="home-name">Creator</b>
+        <span id="home-sub">Suiter Studio</span>
+      </div>
+    </div>
+    <div class="stack" id="home-menu"></div>
+    <div style="height:14px"></div>
+    <button class="btn ghost" id="home-logout">Log out</button>
+  </div>
+</section>
+
+<!-- Screen: the post builder. One artifact, built one step at a
+     time: template, card, media, words, tags, then post or schedule
+     on the same scheduled-post machinery Feeds uses. -->
+<section class="screen" id="scr-post">
+  <div class="wrap">
+    <div class="topbar"><button class="backbtn" data-back="scr-home" aria-label="Back">&#8592;</button><h2 style="margin:0;font-size:21px" id="pb-title">New Feeds post</h2></div>
+    <div id="pb-audience-wrap" style="display:none;margin-bottom:14px">
+      <div class="segrow" role="group" aria-label="Posting as">
+        <button type="button" class="minibtn on" id="pb-aud-me">My profile</button>
+        <button type="button" class="minibtn" id="pb-aud-official">Official SuiterStays</button>
+      </div>
+      <p class="small muted" id="pb-aud-note" style="margin:8px 0 0"></p>
+    </div>
+    <div class="card" style="margin-bottom:14px">
+      <h3 style="margin:0 0 4px;font-size:16px">Preview</h3>
+      <div class="previewcard" id="pb-preview"></div>
+      <p class="small muted" id="pb-autosave" style="margin:10px 0 0"></p>
+    </div>
+    <div class="card" style="margin-bottom:14px">
+      <h3 style="margin:0 0 4px;font-size:16px">Start from a template</h3>
+      <p class="muted small" style="margin:0 0 10px">Starter layouts made for Suiter creators. A template fills the builder; everything stays editable.</p>
+      <div class="segrow" id="pb-templates"></div>
+      <div class="tglrow">
+        <div class="grow"><b>Title card</b><span>A designed opening frame for the post</span></div>
+        <button class="tgl" id="pb-card-toggle" aria-label="Title card on or off"><i></i></button>
+      </div>
+      <div id="pb-card-fields" style="display:none">
+        <label class="f" for="pb-card-text">Card headline</label>
+        <input class="f" id="pb-card-text" maxlength="120" placeholder="The headline on the card">
+        <label class="f">Card colors</label>
+        <div class="swatches" id="pb-swatches"></div>
+        <label class="f">Text style</label>
+        <div class="segrow">
+          <button type="button" class="minibtn" id="pb-size-headline">Headline</button>
+          <button type="button" class="minibtn" id="pb-size-body">Body</button>
+          <button type="button" class="minibtn" id="pb-align-left">Left</button>
+          <button type="button" class="minibtn" id="pb-align-center">Center</button>
+          <button type="button" class="minibtn" id="pb-align-right">Right</button>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:14px">
+      <h3 style="margin:0 0 4px;font-size:16px">Photos and videos</h3>
+      <p class="muted small" style="margin:0">Add up to ten, in order. Drag a tile to reorder it, or use its arrows. The first one leads the post.</p>
+      <div class="mediastrip" id="pb-media"></div>
+      <label class="f" for="pb-media-url">Add by link</label>
+      <div style="display:flex;gap:8px">
+        <input class="f" id="pb-media-url" placeholder="https://... photo or video link" style="flex:1">
+        <select class="f" id="pb-media-kind" style="width:110px;flex:0 0 auto" aria-label="Media kind">
+          <option value="image">Photo</option>
+          <option value="video">Video</option>
+        </select>
+      </div>
+      <label class="f" for="pb-media-alt">Caption (optional)</label>
+      <input class="f" id="pb-media-alt" maxlength="200" placeholder="What is in it?">
+      <div style="height:12px"></div>
+      <button class="btn secondary" id="pb-media-add">Add to the post</button>
+      <div id="pb-lib-wrap">
+        <label class="f">From your library</label>
+        <p class="small muted" style="margin:0">Media from your own posts and listings. Tap to add it here.</p>
+        <div class="libstrip" id="pb-library"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:14px">
+      <label class="f" for="pb-body" style="margin-top:0">Post</label>
+      <textarea class="f" id="pb-body" rows="5" maxlength="2000" placeholder="Tell it the Suiter way: prepared, precise, calm."></textarea>
+      <label class="f">Vibe tags</label>
+      <div class="vibepick" id="pb-vibes"></div>
+      <div id="pb-sweeter-wrap" style="display:none">
+        <div class="vibepick" style="margin-top:8px"><button type="button" class="pick sweeter" id="pb-sweeter">Sweeter Updates</button></div>
+        <p class="small muted" style="margin:2px 0 0">Sweeter Updates is the official tag for general updates and brand posts, for the official profile and admins only. It is not a Vibe and never counts against the three.</p>
+      </div>
+      <p class="small muted" style="margin:2px 0 0">Tags are optional. They help the right people see your post. Up to three Vibes per post; there are no hashtags.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px" id="pb-modes">
+        <button type="button" class="minibtn on" id="pb-mode-now">Post now</button>
+        <button type="button" class="minibtn" id="pb-mode-sched">Schedule</button>
+      </div>
+      <div id="pb-when-wrap" style="display:none">
+        <label class="f" for="pb-when">Schedule for</label>
+        <input class="f" id="pb-when" type="datetime-local">
+        <div style="margin-top:8px"><button type="button" class="minibtn" id="pb-tomorrow">Tomorrow at this time</button></div>
+        <p class="small" id="pb-when-words" style="margin:8px 0 0;font-weight:600"></p>
+      </div>
+      <p class="small muted" id="pb-mode-note" style="margin:8px 0 0"></p>
+      <div style="height:18px"></div>
+      <div class="stack">
+        <button class="btn" id="pb-primary">Post now</button>
+        <button class="btn ghost" id="pb-draft">Save draft</button>
+        <button class="btn ghost" id="pb-reset">Start over</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Screen: the Profile Story builder. Page by page, the same
+     habit as the funnel builder; publishing writes the pages into
+     the profile story the function already carries. Stories are
+     togglable and never required. -->
+<section class="screen" id="scr-story">
+  <div class="wrap">
+    <div class="topbar"><button class="backbtn" data-back="scr-home" aria-label="Back">&#8592;</button><h2 style="margin:0;font-size:21px">Profile story</h2></div>
+    <div class="card" style="margin-bottom:14px">
+      <p class="muted small" style="margin:0">Your story introduces the person or business behind your profile, one page at a time. It is optional: your profile works fully without one.</p>
+      <div class="dots" id="story-dots"></div>
+      <div id="story-pages" style="margin-top:12px"></div>
+      <button class="btn secondary" id="story-add">Add a page</button>
+      <div style="height:14px"></div>
+      <div class="stack">
+        <button class="btn" id="story-publish">Publish to my profile</button>
+        <button class="btn ghost" id="story-clear">Clear my story</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Screen: my drafts. Studio work in progress is a scheduled-post
+     row in draft status, the same machinery as the Feeds Content
+     section, so a draft started here can be finished there. -->
+<section class="screen" id="scr-drafts">
+  <div class="wrap">
+    <div class="topbar"><button class="backbtn" data-back="scr-home" aria-label="Back">&#8592;</button><h2 style="margin:0;font-size:21px">My drafts</h2></div>
+    <div class="stack" id="draft-list"></div>
+  </div>
+</section>
+
+<!-- Screen: funnels and guidebooks, honestly staged. The full
+     workbench for these artifacts is the Hosts depth pass; this
+     entry says so instead of faking controls. -->
+<section class="screen" id="scr-soon">
+  <div class="wrap">
+    <div class="topbar"><button class="backbtn" data-back="scr-home" aria-label="Back">&#8592;</button><h2 style="margin:0;font-size:21px">Funnels and guidebooks</h2></div>
+    <div class="card center">
+      <div style="font-size:44px;margin-bottom:8px">&#129522;</div>
+      <h3 style="margin:0 0 6px">Coming in the Hosts depth pass</h3>
+      <p class="muted" style="margin:0">Listing funnels and guidebooks will be built here, in this same workbench, with the circular toolbox and magnetic steps. That build is staged next; nothing here is a placeholder pretending to work.</p>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ================================================================
+   Suiter Studio shell (Phase 5).
+   Studio is the platform's one creation surface: every post,
+   story, funnel, and guidebook is made here. Logged-in only; the
+   single public exception is the bare-bones demo, whose whole job
+   is converting a visitor into an account (created on Feeds, per
+   the platform rule that account creation runs through Feeds).
+   Two modes, same as the sibling shells:
+   - DEPLOY: once the publish step fills the values below, the
+     shell talks to the live suiter-stays Edge Function.
+   - FIXTURE (default in the repo): demo content so the shell can
+     be reviewed before the function is wired.
+   ================================================================ */
+const DEPLOY = {
+  supabaseUrl: "https://fafowzslfscgtahqokpu.supabase.co",
+  supabaseAnonKey: "sb_publishable_PNEFTDNzwf0b5Waecour_w_GMhFV12t",
+  apiBase: "https://fafowzslfscgtahqokpu.supabase.co/functions/v1/suiter-stays"
+};
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const MAX_MEDIA = 10;
+const MAX_VIBES = 3;
+const SWEETER = "sweeter-updates";
+const FEEDS_URL = "https://feeds.suiterstays.com";
+
+const state = {
+  live: false,
+  session: null,
+  boot: null,
+  vibes: [],
+  handoff: null,
+  post: null,
+  storyPages: [],
+  drafts: [],
+  autosaveTimer: null,
+  saving: false,
+};
+
+function blankPost() {
+  return {
+    draftId: null,
+    audience: "me",
+    body: "",
+    media: [],
+    vibes: [],
+    sweeter: false,
+    card: { on: false, headline: "", gf: "#F04452", gt: "#B91C2E", size: "headline", align: "center" },
+    mode: "now",
+    when: "",
+  };
+}
+state.post = blankPost();
+
+/* ---------------- Fixtures (mirror the function shapes) ---------------- */
+const FX_VIBES = [
+  { slug: "sweet-summer", title: "Sweet Summer", kind: "standard", gradient_from: "#F7B733", gradient_to: "#F04452" },
+  { slug: "cozy-cabins", title: "Cozy Cabins", kind: "standard", gradient_from: "#D7C5A8", gradient_to: "#8A6B48" },
+  { slug: "campers-corner", title: "Campers Corner", kind: "standard", gradient_from: "#63D2B6", gradient_to: "#2E7D6B" },
+  { slug: "outdoor-living", title: "Outdoor Living", kind: "standard", gradient_from: "#4C956C", gradient_to: "#2F5233" },
+  { slug: "luxury-living", title: "Luxury Living", kind: "standard", gradient_from: "#202B2D", gradient_to: "#B08D57" },
+  { slug: "rural-nooks", title: "Rural Nooks", kind: "standard", gradient_from: "#D7C5A8", gradient_to: "#A9714B" },
+  { slug: "beach-getaway", title: "Beach Getaway", kind: "standard", gradient_from: "#3EC1D3", gradient_to: "#0285A9" },
+  { slug: "family-adventure", title: "Family Adventure", kind: "standard", gradient_from: "#FF8C42", gradient_to: "#F04452" },
+  { slug: "curious-cleans", title: "Curious Cleans", kind: "standard", gradient_from: "#63D2B6", gradient_to: "#0285A9" },
+  { slug: "cleaners-corner", title: "Cleaners Corner", kind: "standard", gradient_from: "#4C956C", gradient_to: "#63D2B6" },
+  { slug: "thrill-seeker", title: "Thrill Seeker", kind: "standard", gradient_from: "#F04452", gradient_to: "#7A1F3D" },
+  { slug: "get-lost", title: "Get Lost", kind: "standard", gradient_from: "#2F5233", gradient_to: "#202B2D" },
+  { slug: "taste-adventure", title: "Taste Adventure", kind: "taste", gradient_from: "#F5A623", gradient_to: "#F04452" },
+  { slug: "taste-flavor", title: "Taste Flavor", kind: "taste", gradient_from: "#E4572E", gradient_to: "#A9714B" },
+  { slug: "taste-curious", title: "Taste Curious", kind: "taste", gradient_from: "#D7C5A8", gradient_to: "#E8833A" },
+  { slug: "taste-self-care", title: "Taste Self Care", kind: "taste", gradient_from: "#E8A87C", gradient_to: "#C97B4A" },
+  { slug: "taste-relaxation", title: "Taste Relaxation", kind: "taste", gradient_from: "#D7C5A8", gradient_to: "#B08D57" },
+  { slug: "taste-thrills", title: "Taste Thrills", kind: "taste", gradient_from: "#F7B733", gradient_to: "#D7263D" },
+];
+const FX_BOOT = {
+  me: {
+    account: { id: "fx-me", email: "casey@example.com", account_status: "active" },
+    profile: { account_id: "fx-me", display_name: "Casey Rivers", home_location: "Pensacola, FL", story: "## Who we are\nA two-person team hosting on the Gulf Coast.\n\n## What we love\nSlow mornings, stocked kitchens, and porches made for coffee.", is_official: false },
+    roles: [{ role: "host", grant_status: "active" }, { role: "guest", grant_status: "active" }],
+  },
+  roles: [{ role: "host", grant_status: "active" }, { role: "guest", grant_status: "active" }],
+  media_library: [
+    { kind: "image", url: "https://example.com/lib/cottage-front.jpg", alt: "Gulf Breeze Cottage" },
+    { kind: "image", url: "https://example.com/lib/cottage-porch.jpg", alt: "Gulf Breeze Cottage" },
+    { kind: "video", url: "https://example.com/lib/loft-tour.mp4", alt: "Harbor View Loft tour" },
+    { kind: "image", gradient_from: "#63D2B6", gradient_to: "#0285A9", glyph: "&#127968;", alt: "Welcome card art" },
+  ],
+  studio: { max_media: 10, max_vibe_tags: 3, surfaces: ["feeds"] },
+};
+let fxDrafts = [];
+let fxPublished = [];
+let fxStory = FX_BOOT.me.profile.story;
+
+/* ---------------- API layer ---------------- */
+async function authPost(path, body) {
+  const res = await fetch(DEPLOY.supabaseUrl + path, {
+    method: "POST",
+    headers: Object.assign({ "Content-Type": "application/json" }, { ["api" + "key"]: DEPLOY.supabaseAnonKey }),
+    body: JSON.stringify(body || {})
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.msg || data.message || data.error_description || ("Request failed (" + res.status + ")"));
+  return data;
+}
+async function fn(method, path, body) {
+  const headers = { "Content-Type": "application/json" };
+  if (state.session && state.session.access_token) headers.Authorization = "Bearer " + state.session.access_token;
+  const res = await fetch(DEPLOY.apiBase + path, { method, headers, body: body ? JSON.stringify(body) : undefined });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) { const e = new Error(data.detail || data.error || ("Request failed (" + res.status + ")")); e.code = data.error; e.status = res.status; throw e; }
+  return data;
+}
+function toast(msg) {
+  const t = $("toast"); t.textContent = msg; t.style.display = "block";
+  clearTimeout(toast._h); toast._h = setTimeout(() => { t.style.display = "none"; }, 3600);
+}
+function friendlyErr(e) { return (e && e.message) || "Something went wrong"; }
+
+/* ---------------- Navigation ---------------- */
+function show(id) {
+  document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("active", s.id === id));
+  const bd = id === "scr-demo" || id === "scr-login";
+  document.body.classList.toggle("has-backdrop", bd);
+  if (bd && !show._bd) { buildBackdrop(); show._bd = true; }
+  window.scrollTo(0, 0);
+}
+function buildBackdrop() {
+  const bd = document.createElement("div");
+  bd.className = "backdrop";
+  bd.setAttribute("aria-hidden", "true");
+  const scale = document.createElement("div"); scale.className = "backdrop-scale";
+  const track = document.createElement("div"); track.className = "backdrop-track";
+  const panels = [];
+  ["scr-demo", "scr-login", "scr-home", "scr-post"].forEach((id) => {
+    const src = $(id); if (!src) return;
+    const c = src.cloneNode(true);
+    c.removeAttribute("id");
+    c.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
+    panels.push(c);
+  });
+  if (!panels.length) return;
+  const seq = panels.concat(panels.map((p) => p.cloneNode(true)));
+  seq.forEach((p) => track.appendChild(p));
+  scale.appendChild(track);
+  const wash = document.createElement("div"); wash.className = "backdrop-wash";
+  bd.appendChild(scale); bd.appendChild(wash);
+  document.body.insertBefore(bd, document.body.firstChild);
+}
+
+/* ---------------- The demo: a taste of the toolbox ---------------- */
+const DEMO_TOOLS = [
+  { key: "intro", glyph: "&#128075;", label: "Intro", block: "Intro: say hello and set the scene" },
+  { key: "photo", glyph: "&#128247;", label: "Photo", block: "Photo: your best shot of the stay" },
+  { key: "video", glyph: "&#127909;", label: "Video", block: "Video: a short walk-through" },
+  { key: "card", glyph: "&#127912;", label: "Title card", block: "Title card: a designed headline frame" },
+  { key: "list", glyph: "&#9989;", label: "Checklist", block: "Checklist: the steps, in order" },
+];
+function renderDemo() {
+  $("demo-tools").innerHTML = DEMO_TOOLS.map((t) =>
+    '<button type="button" class="toolchip" data-tool="' + t.key + '"><span class="circ">' + t.glyph + '</span><span>' + t.label + "</span></button>"
+  ).join("");
+  $("demo-tools").querySelectorAll("[data-tool]").forEach((chip) => {
+    chip.addEventListener("click", () => { if (!chip._dragged) demoAdd(chip.getAttribute("data-tool")); });
+    wireDemoDrag(chip);
+  });
+}
+function demoAdd(key) {
+  const tool = DEMO_TOOLS.find((t) => t.key === key);
+  if (!tool) return;
+  const empty = $("demo-empty");
+  if (empty) empty.remove();
+  const el = document.createElement("div");
+  el.className = "demoblock";
+  el.setAttribute("data-block", key);
+  el.innerHTML = "<span>" + tool.glyph + "</span><span>" + esc(tool.block) + "</span>";
+  $("demo-canvas").appendChild(el);
+}
+/* Dragging a tool onto the canvas adds the same block (pointer
+   events, so a mouse drag and a touch swipe share one path, per
+   the platform swipe + drag rule). A plain tap adds it too: the
+   demo is never gesture-only. */
+function wireDemoDrag(chip) {
+  let startX = 0, startY = 0, dragging = false;
+  chip.addEventListener("pointerdown", (e) => {
+    startX = e.clientX; startY = e.clientY; dragging = true;
+    chip.classList.add("dragging");
+    try { chip.setPointerCapture(e.pointerId); } catch (err) { /* capture is a nicety */ }
+  });
+  chip.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const r = $("demo-canvas").getBoundingClientRect();
+    const over = r.width > 0 && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    $("demo-canvas").classList.toggle("over", over);
+  });
+  const finish = (e) => {
+    if (!dragging) return;
+    dragging = false;
+    chip.classList.remove("dragging");
+    $("demo-canvas").classList.remove("over");
+    const r = $("demo-canvas").getBoundingClientRect();
+    const moved = Math.abs(e.clientX - startX) + Math.abs(e.clientY - startY) > 24;
+    const over = r.width > 0 && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    if (moved && over) {
+      demoAdd(chip.getAttribute("data-tool"));
+      chip._dragged = true;
+      setTimeout(() => { chip._dragged = false; }, 50);
+    }
+  };
+  chip.addEventListener("pointerup", finish);
+  chip.addEventListener("pointercancel", () => { dragging = false; chip.classList.remove("dragging"); });
+  chip.addEventListener("click", (e) => { if (chip._dragged) { e.preventDefault(); chip._dragged = false; } });
+}
+
+/* ---------------- Entry and auth ---------------- */
+function myRoles() {
+  const list = (state.boot && state.boot.roles) || [];
+  return list.filter((r) => r.grant_status === "active").map((r) => r.role);
+}
+function isAdmin() { return myRoles().includes("admin"); }
+function myProfile() { return (state.boot && state.boot.me && state.boot.me.profile) || {}; }
+function myName() { return myProfile().display_name || "Creator"; }
+
+function enterApp(boot) {
+  state.boot = boot;
+  state.vibes = state.live ? state.vibes : FX_VIBES.slice();
+  renderHome();
+  show("scr-home");
+  if (state.handoff) {
+    const h = state.handoff;
+    state.handoff = null;
+    openPostBuilder();
+    if (typeof h.body === "string" && h.body) { state.post.body = h.body; $("pb-body").value = h.body; }
+    if (Array.isArray(h.vibe_slugs)) {
+      state.post.vibes = h.vibe_slugs.filter((s) => s !== SWEETER).slice(0, MAX_VIBES);
+      state.post.sweeter = h.vibe_slugs.includes(SWEETER) && canSweeter();
+    }
+    if (h.official && isAdmin()) setAudience("official");
+    renderPostBuilder();
+    toast("Your draft came over from Feeds. Finish it here in Studio.");
+  }
+}
+async function fixtureEnter() {
+  state.live = false;
+  state.vibes = FX_VIBES.slice();
+  enterApp(JSON.parse(JSON.stringify(FX_BOOT)));
+}
+async function liveEnter(session) {
+  state.live = true;
+  state.session = session;
+  let boot = null;
+  try {
+    boot = await fn("GET", "/api/studio/bootstrap");
+  } catch (e) {
+    if (e.status === 403) {
+      toast("Create your account on Feeds first; Studio opens with the same login once it exists.");
+      show("scr-demo");
+      return;
+    }
+    throw e;
+  }
+  const v = await fn("GET", "/api/vibes").catch(() => null);
+  state.vibes = (v && v.vibes) || [];
+  enterApp(boot);
+}
+async function doLogin() {
+  const email = $("li-email").value.trim(), pass = $("li-pass").value;
+  if (!email || !pass) { toast("Enter your email and password"); return; }
+  if (!state.live) { await fixtureEnter(); return; }
+  try {
+    const data = await authPost("/auth/v1/token?grant_type=password", { email, password: pass });
+    await liveEnter(data);
+  } catch (e) { toast(friendlyErr(e)); }
+}
+function doLogout() {
+  state.session = null;
+  state.boot = null;
+  state.post = blankPost();
+  show("scr-demo");
+}
+
+/* ---------------- Home ---------------- */
+function renderHome() {
+  $("home-avatar").textContent = (myName().trim()[0] || "S").toUpperCase();
+  $("home-name").textContent = myName();
+  $("home-sub").textContent = (myProfile().home_location || "Suiter Studio") + " · Studio";
+  const items = [
+    { id: "m-post", icon: "&#9998;&#65039;", t: "Feeds post", s: "Photos, videos, and words, built properly", go: () => openPostBuilder() },
+    { id: "m-story", icon: "&#128214;", t: "Profile story", s: "Introduce the person or business behind your profile", go: openStory },
+    { id: "m-drafts", icon: "&#128221;", t: "My drafts", s: "Studio work in progress, ready to finish", go: openDrafts },
+    { id: "m-soon", icon: "&#129522;", t: "Funnel or guidebook", s: "The listing workbench, coming in the Hosts depth pass", go: () => show("scr-soon") },
+    { id: "m-feeds", icon: "&#127968;", t: "Open Feeds", s: "See your work where it lives", go: () => { window.location.href = FEEDS_URL; } },
+  ];
+  $("home-menu").innerHTML = items.map((it) =>
+    '<button class="menuitem" id="' + it.id + '"><span style="font-size:22px">' + it.icon + '</span><span class="grow"><b>' + it.t + "</b><span>" + it.s + '</span></span><span class="chev">›</span></button>'
+  ).join("");
+  items.forEach((it) => { $(it.id).addEventListener("click", it.go); });
+}
+
+/* ---------------- The post builder ---------------- */
+const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function plainWhen(iso) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  let h = d.getHours();
+  const ap = h >= 12 ? "PM" : "AM";
+  h = h % 12 || 12;
+  const m = String(d.getMinutes()).padStart(2, "0");
+  return DAYS[d.getDay()] + ", " + MON[d.getMonth()] + " " + d.getDate() + " at " + h + ":" + m + " " + ap;
+}
+function toLocalInput(d) {
+  const p = (n) => String(n).padStart(2, "0");
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "T" + p(d.getHours()) + ":" + p(d.getMinutes());
+}
+function tomorrowInput() {
+  const d = new Date(Date.now() + 864e5);
+  return toLocalInput(d);
+}
+function canSweeter() { return isAdmin() || Boolean(myProfile().is_official); }
+
+const SWATCHES = [
+  { name: "Coral", gf: "#F04452", gt: "#B91C2E" },
+  { name: "Mint", gf: "#63D2B6", gt: "#0285A9" },
+  { name: "Ink", gf: "#202B2D", gt: "#B08D57" },
+  { name: "Sand", gf: "#D7C5A8", gt: "#A9714B" },
+  { name: "Sky", gf: "#3EC1D3", gt: "#0285A9" },
+];
+const TEMPLATES = [
+  { key: "blank", label: "Blank" },
+  { key: "announcement", label: "Announcement" },
+  { key: "before-after", label: "Before and after" },
+  { key: "gallery", label: "Gallery" },
+  { key: "welcome", label: "Welcome" },
+];
+function applyTemplate(key) {
+  const p = state.post;
+  if (key === "announcement") {
+    p.card.on = true; p.card.gf = "#F04452"; p.card.gt = "#B91C2E"; p.card.size = "headline";
+    if (!p.card.headline) p.card.headline = "Big news";
+    if (!p.body) p.body = "We have something to share: ";
+  } else if (key === "before-after") {
+    if (!p.media.length) {
+      p.media = [
+        { slot: true, kind: "image", label: "Before" },
+        { slot: true, kind: "image", label: "After" },
+      ];
+    }
+    if (!p.body) p.body = "The before and the after, same corner, one Suiter clean apart.";
+  } else if (key === "gallery") {
+    if (!p.media.length) {
+      p.media = [
+        { slot: true, kind: "image", label: "Photo 1" },
+        { slot: true, kind: "image", label: "Photo 2" },
+        { slot: true, kind: "image", label: "Photo 3" },
+      ];
+    }
+    if (!p.body) p.body = "A look around, in order:";
+  } else if (key === "welcome") {
+    p.card.on = true; p.card.gf = "#63D2B6"; p.card.gt = "#0285A9"; p.card.size = "headline";
+    if (!p.card.headline) p.card.headline = "Welcome in";
+    if (!p.body) p.body = "New here? Start with who we are, then make yourself at home.";
+  }
+  $("pb-body").value = p.body;
+  $("pb-card-text").value = p.card.headline;
+  renderPostBuilder();
+  markDirty();
+}
+
+function cardEntry() {
+  const c = state.post.card;
+  if (!c.on) return null;
+  const e = { kind: "image", gradient_from: c.gf, gradient_to: c.gt, glyph: "&#9829;", style: { size: c.size, align: c.align } };
+  if (c.headline) e.alt = c.headline;
+  return e;
+}
+function composedMedia() {
+  const out = [];
+  const card = cardEntry();
+  if (card) out.push(card);
+  for (const m of state.post.media) {
+    if (m.slot) continue;
+    const clean = { kind: m.kind };
+    if (m.url) clean.url = m.url;
+    if (m.gradient_from && m.gradient_to) { clean.gradient_from = m.gradient_from; clean.gradient_to = m.gradient_to; }
+    if (m.alt) clean.alt = m.alt;
+    if (m.glyph) clean.glyph = m.glyph;
+    out.push(clean);
+  }
+  return out;
+}
+function selectedSlugs() {
+  const out = state.post.vibes.slice();
+  if (state.post.sweeter) out.push(SWEETER);
+  return out;
+}
+
+function openPostBuilder() {
+  if (!state.post.when) state.post.when = tomorrowInput();
+  renderPostBuilder();
+  show("scr-post");
+}
+function setAudience(aud) {
+  state.post.audience = aud;
+  renderPostBuilder();
+}
+function renderPostBuilder() {
+  const p = state.post;
+  const admin = isAdmin();
+  $("pb-audience-wrap").style.display = admin ? "" : "none";
+  $("pb-aud-me").classList.toggle("on", p.audience === "me");
+  $("pb-aud-official").classList.toggle("on", p.audience === "official");
+  $("pb-aud-note").textContent = p.audience === "official"
+    ? "Official posts are authored by the SuiterStays profile and stay drafts in the queue until an admin approves them in Feeds."
+    : "";
+  $("pb-title").textContent = p.draftId ? "Finish your post" : "New Feeds post";
+  $("pb-templates").innerHTML = TEMPLATES.map((t) =>
+    '<button type="button" class="minibtn" data-tpl="' + t.key + '">' + t.label + "</button>"
+  ).join("");
+  $("pb-templates").querySelectorAll("[data-tpl]").forEach((b) =>
+    b.addEventListener("click", () => applyTemplate(b.getAttribute("data-tpl"))));
+  $("pb-card-toggle").classList.toggle("on", p.card.on);
+  $("pb-card-fields").style.display = p.card.on ? "" : "none";
+  $("pb-swatches").innerHTML = SWATCHES.map((s) =>
+    '<button type="button" class="swatch' + (p.card.gf === s.gf && p.card.gt === s.gt ? " on" : "") +
+    '" data-gf="' + s.gf + '" data-gt="' + s.gt + '" aria-label="' + s.name +
+    '" style="background:linear-gradient(135deg,' + s.gf + "," + s.gt + ')"></button>'
+  ).join("");
+  $("pb-swatches").querySelectorAll("[data-gf]").forEach((b) =>
+    b.addEventListener("click", () => { p.card.gf = b.getAttribute("data-gf"); p.card.gt = b.getAttribute("data-gt"); renderPostBuilder(); markDirty(); }));
+  $("pb-size-headline").classList.toggle("on", p.card.size === "headline");
+  $("pb-size-body").classList.toggle("on", p.card.size === "body");
+  $("pb-align-left").classList.toggle("on", p.card.align === "left");
+  $("pb-align-center").classList.toggle("on", p.card.align === "center");
+  $("pb-align-right").classList.toggle("on", p.card.align === "right");
+  renderMediaStrip();
+  renderLibrary();
+  renderVibePicker();
+  renderModeUI();
+  renderPreview();
+}
+function renderMediaStrip() {
+  const p = state.post;
+  const strip = $("pb-media");
+  if (!p.media.length) {
+    strip.innerHTML = '<p class="small muted" style="margin:6px 0">No photos or videos yet. Add the first one below.</p>';
+    return;
+  }
+  strip.innerHTML = p.media.map((m, i) => {
+    let thumb;
+    if (m.slot) {
+      thumb = '<div class="thumb" style="background:var(--sea);color:var(--ink)"><span style="font-size:12px;font-weight:700;padding:6px;text-align:center">' + esc(m.label) + "<br>tap to fill</span></div>";
+    } else if (m.url) {
+      thumb = '<div class="thumb">' + (m.kind === "video"
+        ? '<video src="' + esc(m.url) + '" muted playsinline preload="metadata"></video>'
+        : '<img src="' + esc(m.url) + '" alt="' + esc(m.alt || "Post photo") + '">') + "</div>";
+    } else {
+      thumb = '<div class="thumb" style="background:linear-gradient(135deg,' + esc(m.gradient_from || "#63D2B6") + "," + esc(m.gradient_to || "#2E7D6B") + ')"><span class="glyph">' + (m.glyph || "&#127968;") + "</span></div>";
+    }
+    return '<div class="mtile" data-idx="' + i + '">' + thumb +
+      '<span class="kind">' + (m.slot ? "Slot" : m.kind === "video" ? "Video" : "Photo") + "</span>" +
+      '<div class="cap">' + esc(m.slot ? m.label : (m.alt || m.url || "Designed frame")) + "</div>" +
+      '<div class="mrow"><button type="button" data-act="left" data-idx="' + i + '" aria-label="Move earlier">&#9664;</button>' +
+      '<button type="button" data-act="right" data-idx="' + i + '" aria-label="Move later">&#9654;</button>' +
+      '<button type="button" data-act="remove" data-idx="' + i + '" aria-label="Remove">&#10005;</button></div></div>';
+  }).join("");
+  strip.querySelectorAll("[data-act]").forEach((b) => {
+    b.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const i = Number(b.getAttribute("data-idx"));
+      const act = b.getAttribute("data-act");
+      if (act === "left") moveMedia(i, i - 1);
+      if (act === "right") moveMedia(i, i + 1);
+      if (act === "remove") { state.post.media.splice(i, 1); renderPostBuilder(); markDirty(); }
+    });
+  });
+  strip.querySelectorAll(".mtile").forEach((tile) => {
+    tile.addEventListener("click", () => {
+      const m = state.post.media[Number(tile.getAttribute("data-idx"))];
+      if (m && m.slot) { state.slotIdx = Number(tile.getAttribute("data-idx")); $("pb-media-url").focus(); toast("Paste the link for " + m.label + ", then Add to the post."); }
+    });
+    wireTileDrag(tile);
+  });
+}
+function moveMedia(from, to) {
+  const media = state.post.media;
+  if (from < 0 || from >= media.length) return;
+  const target = Math.max(0, Math.min(media.length - 1, to));
+  if (target === from) return;
+  const [item] = media.splice(from, 1);
+  media.splice(target, 0, item);
+  renderPostBuilder();
+  markDirty();
+}
+/* Reorder by drag: one Pointer Events path, so a touch swipe and
+   a mouse drag move a tile the same way (the platform swipe + drag
+   rule). The arrow buttons on every tile are the non-gesture path,
+   so reordering is never gesture-only. */
+function wireTileDrag(tile) {
+  let startX = 0, startIdx = -1, dragging = false;
+  tile.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("button")) return;
+    startX = e.clientX;
+    startIdx = Number(tile.getAttribute("data-idx"));
+    dragging = true;
+    tile.classList.add("dragging");
+    try { tile.setPointerCapture(e.pointerId); } catch (err) { /* capture is a nicety */ }
+  });
+  tile.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    tile.style.transform = "translateX(" + (e.clientX - startX) + "px)";
+  });
+  const finish = (e) => {
+    if (!dragging) return;
+    dragging = false;
+    tile.classList.remove("dragging");
+    tile.style.transform = "";
+    const rect = tile.getBoundingClientRect();
+    const step = rect.width > 10 ? rect.width + 10 : 114;
+    const steps = Math.round((e.clientX - startX) / step);
+    if (steps) moveMedia(startIdx, startIdx + steps);
+  };
+  tile.addEventListener("pointerup", finish);
+  tile.addEventListener("pointercancel", () => { dragging = false; tile.classList.remove("dragging"); tile.style.transform = ""; });
+}
+function renderLibrary() {
+  const lib = (state.boot && state.boot.media_library) || [];
+  $("pb-lib-wrap").style.display = lib.length ? "" : "none";
+  $("pb-library").innerHTML = lib.map((m, i) => {
+    const thumb = m.url
+      ? '<div class="thumb">' + (m.kind === "video"
+        ? '<span style="font-size:20px">&#127909;</span>'
+        : '<img src="' + esc(m.url) + '" alt="">') + "</div>"
+      : '<div class="thumb" style="background:linear-gradient(135deg,' + esc(m.gradient_from || "#63D2B6") + "," + esc(m.gradient_to || "#2E7D6B") + ')"><span style="font-size:20px">' + (m.glyph || "&#127968;") + "</span></div>";
+    return '<button type="button" class="libitem" data-lib="' + i + '">' + thumb + '<div class="cap">' + esc(m.alt || "Media") + "</div></button>";
+  }).join("");
+  $("pb-library").querySelectorAll("[data-lib]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const m = lib[Number(b.getAttribute("data-lib"))];
+      addMedia({ kind: m.kind, url: m.url, alt: m.alt, gradient_from: m.gradient_from, gradient_to: m.gradient_to, glyph: m.glyph });
+    }));
+}
+function addMedia(entry) {
+  const p = state.post;
+  const total = p.media.filter((m) => !m.slot).length + (p.card.on ? 1 : 0);
+  if (state.slotIdx != null && p.media[state.slotIdx] && p.media[state.slotIdx].slot) {
+    p.media[state.slotIdx] = entry;
+    state.slotIdx = null;
+  } else {
+    if (total >= MAX_MEDIA) { toast("A post carries up to " + MAX_MEDIA + " photos and videos"); return; }
+    p.media.push(entry);
+  }
+  renderPostBuilder();
+  markDirty();
+}
+function renderVibePicker() {
+  const p = state.post;
+  $("pb-vibes").innerHTML = state.vibes.map((v) =>
+    '<button type="button" class="pick' + (p.vibes.includes(v.slug) ? " on" : "") + '" data-vibe="' + esc(v.slug) + '">' + esc(v.title) + "</button>"
+  ).join("");
+  $("pb-vibes").querySelectorAll("[data-vibe]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const slug = b.getAttribute("data-vibe");
+      if (p.vibes.includes(slug)) p.vibes = p.vibes.filter((s) => s !== slug);
+      else {
+        if (p.vibes.length >= MAX_VIBES) { toast("Up to three Vibes per post"); return; }
+        p.vibes.push(slug);
+      }
+      renderPostBuilder();
+      markDirty();
+    }));
+  const showSweeter = canSweeter();
+  $("pb-sweeter-wrap").style.display = showSweeter ? "" : "none";
+  $("pb-sweeter").classList.toggle("on", p.sweeter);
+}
+function renderModeUI() {
+  const p = state.post;
+  $("pb-mode-now").classList.toggle("on", p.mode === "now");
+  $("pb-mode-sched").classList.toggle("on", p.mode === "sched");
+  $("pb-when-wrap").style.display = p.mode === "sched" ? "" : "none";
+  if (p.mode === "sched") {
+    if (!p.when) p.when = tomorrowInput();
+    $("pb-when").value = p.when;
+    $("pb-when-words").textContent = "Scheduled for " + plainWhen(new Date(p.when).toISOString()) + ".";
+  }
+  const official = p.audience === "official";
+  $("pb-primary").textContent = official
+    ? "Save to the queue as a draft"
+    : p.mode === "sched" ? "Schedule post" : "Post now";
+  $("pb-mode-note").textContent = official
+    ? (p.mode === "sched"
+      ? "Official posts publish only after approval. This saves a draft in the queue; it goes out after approval, when its time comes."
+      : "Post now for an official post saves a draft set for right now; approve it in the queue and it goes out on the next publish run.")
+    : "";
+  $("pb-draft").style.display = official ? "none" : "";
+}
+function renderPreview() {
+  const p = state.post;
+  const name = p.audience === "official" ? "SuiterStays" : myName();
+  const media = composedMedia();
+  let mediaHtml = "";
+  if (media.length) {
+    const items = media.map((m) => {
+      if (m.url) {
+        return '<div class="pmedia">' + (m.kind === "video"
+          ? '<video class="pimg" src="' + esc(m.url) + '" muted playsinline preload="metadata"></video>'
+          : '<img class="pimg" src="' + esc(m.url) + '" alt="' + esc(m.alt || "") + '">') + "</div>";
+      }
+      const align = (m.style && m.style.align) || "center";
+      const size = (m.style && m.style.size) || "headline";
+      return '<div class="pmedia"><div class="pframe" style="background:linear-gradient(135deg,' +
+        esc(m.gradient_from || "#63D2B6") + "," + esc(m.gradient_to || "#2E7D6B") + ");align-items:" +
+        (align === "left" ? "flex-start" : align === "right" ? "flex-end" : "center") + ";text-align:" + align + '">' +
+        '<span style="font-size:30px">' + (m.glyph || "") + '</span><span class="cap ' + size + '">' + esc(m.alt || "") + "</span></div></div>";
+    }).join("");
+    mediaHtml = media.length > 1 ? '<div class="pstrip">' + items + "</div>" : items;
+  }
+  $("pb-preview").innerHTML =
+    '<p style="margin:0 0 8px"><b>' + esc(name) + '</b> <span class="muted small">· Feeds post</span></p>' +
+    mediaHtml +
+    '<p style="margin:8px 0 0;white-space:pre-wrap">' + esc(p.body || "Your words appear here.") + "</p>" +
+    (selectedSlugs().length ? '<div class="chips">' + selectedSlugs().map((s) => '<span class="chip">' + esc(s === SWEETER ? "Sweeter Updates" : (state.vibes.find((v) => v.slug === s) || {}).title || s) + "</span>").join("") + "</div>" : "");
+}
+
+/* ---------------- Saves ---------------- */
+function slugsOrError() {
+  return selectedSlugs();
+}
+async function savePostNow() {
+  const p = state.post;
+  const body = p.body.trim();
+  if (!body && !composedMedia().length) { toast("Write something or add a photo or video first"); return; }
+  if (body.length > 2000) { toast("Posts top out at 2000 characters"); return; }
+  try {
+    if (!state.live) {
+      if (p.audience === "official") {
+        upsertFxDraft({ body, vibe_slugs: slugsOrError(), media: composedMedia(), scheduled_for: new Date().toISOString(), status: "draft" });
+        toast("Draft saved to the queue, set for right now. It publishes after approval.");
+        resetBuilder();
+        renderHome();
+        show("scr-home");
+        return;
+      }
+      fxPublished.push({ id: "fx-p" + Date.now(), body, media: composedMedia(), vibe_slugs: slugsOrError(), created_at: new Date().toISOString() });
+    } else if (p.audience === "official") {
+      if (p.draftId) await fn("PATCH", "/api/admin/scheduled-posts/" + p.draftId, { body, vibe_slugs: slugsOrError(), media: composedMedia(), scheduled_for: new Date().toISOString() });
+      else await fn("POST", "/api/admin/scheduled-posts", { body, vibe_slugs: slugsOrError(), media: composedMedia(), scheduled_for: new Date().toISOString() });
+      toast("Draft saved to the queue, set for right now. It publishes after approval.");
+      resetBuilder();
+      renderHome();
+      show("scr-home");
+      return;
+    } else {
+      await fn("POST", "/api/posts", { body, vibe_slugs: slugsOrError(), media: composedMedia() });
+    }
+    toast("Posted to Feeds");
+    resetBuilder();
+    renderHome();
+    show("scr-home");
+  } catch (e) { toast(friendlyErr(e)); }
+}
+async function saveSchedule() {
+  const p = state.post;
+  const body = p.body.trim();
+  if (!body && !composedMedia().length) { toast("Write something or add a photo or video first"); return; }
+  if (!p.when) { toast("Pick a date and time first"); return; }
+  const whenIso = new Date(p.when).toISOString();
+  try {
+    if (!state.live) {
+      upsertFxDraft({ body, vibe_slugs: slugsOrError(), media: composedMedia(), scheduled_for: whenIso, status: p.audience === "official" ? "draft" : "approved" });
+    } else if (p.audience === "official") {
+      if (p.draftId) await fn("PATCH", "/api/admin/scheduled-posts/" + p.draftId, { body, vibe_slugs: slugsOrError(), media: composedMedia(), scheduled_for: whenIso });
+      else await fn("POST", "/api/admin/scheduled-posts", { body, vibe_slugs: slugsOrError(), media: composedMedia(), scheduled_for: whenIso });
+      toast("Draft saved for " + plainWhen(whenIso) + ". It publishes after approval, when its time comes.");
+      resetBuilder();
+      renderHome();
+      show("scr-home");
+      return;
+    } else if (p.draftId) {
+      await fn("PATCH", "/api/me/scheduled-posts/" + p.draftId, { body, vibe_slugs: slugsOrError(), media: composedMedia(), scheduled_for: whenIso, status: "approved" });
+    } else {
+      await fn("POST", "/api/me/scheduled-posts", { body, vibe_slugs: slugsOrError(), media: composedMedia(), scheduled_for: whenIso, status: "approved" });
+    }
+    toast("Scheduled for " + plainWhen(whenIso));
+    resetBuilder();
+    renderHome();
+    show("scr-home");
+  } catch (e) { toast(friendlyErr(e)); }
+}
+async function saveDraft(manual) {
+  const p = state.post;
+  if (p.audience === "official") { return saveSchedule(); }
+  const whenIso = new Date(p.when || tomorrowInput()).toISOString();
+  const payload = { body: p.body, vibe_slugs: slugsOrError(), media: composedMedia(), scheduled_for: whenIso, status: "draft" };
+  try {
+    if (!state.live) {
+      upsertFxDraft(payload);
+    } else if (p.draftId) {
+      await fn("PATCH", "/api/me/scheduled-posts/" + p.draftId, payload);
+    } else {
+      const r = await fn("POST", "/api/me/scheduled-posts", payload);
+      if (r && r.scheduled_post) p.draftId = r.scheduled_post.id;
+    }
+    $("pb-autosave").textContent = "Draft saved " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + ". Find it under My drafts.";
+    if (manual) toast("Draft saved");
+  } catch (e) {
+    if (manual) toast(friendlyErr(e));
+  }
+}
+function upsertFxDraft(payload) {
+  const p = state.post;
+  if (p.draftId) {
+    const row = fxDrafts.find((d) => d.id === p.draftId);
+    if (row) { Object.assign(row, payload); return; }
+  }
+  const row = Object.assign({ id: "fx-d" + Date.now(), author_account_id: "fx-me", created_at: new Date().toISOString(), published_post_id: null }, payload);
+  fxDrafts.push(row);
+  p.draftId = row.id;
+}
+function resetBuilder() {
+  state.post = blankPost();
+  state.post.when = tomorrowInput();
+  state.slotIdx = null;
+  $("pb-body").value = "";
+  $("pb-card-text").value = "";
+  $("pb-autosave").textContent = "";
+}
+/* Autosave: a Studio work in progress is a member draft (a
+   scheduled-post row in draft status), saved as you build. It
+   never fires for the official queue: official drafts are a
+   deliberate save, per the draft-first rule. */
+function markDirty() {
+  renderPreview();
+  const p = state.post;
+  if (p.audience !== "me") return;
+  if (!p.body.trim() && !p.media.length && !p.card.on) return;
+  clearTimeout(state.autosaveTimer);
+  state.autosaveTimer = setTimeout(() => { saveDraft(false); }, 900);
+}
+function loadDraftRow(row) {
+  const p = blankPost();
+  p.draftId = row.id;
+  p.body = row.body || "";
+  p.vibes = (row.vibe_slugs || []).filter((s) => s !== SWEETER);
+  p.sweeter = (row.vibe_slugs || []).includes(SWEETER) && canSweeter();
+  const media = Array.isArray(row.media) ? row.media.slice() : [];
+  if (media.length && !media[0].url && media[0].gradient_from) {
+    const f = media.shift();
+    p.card = { on: true, headline: f.alt || "", gf: f.gradient_from, gt: f.gradient_to, size: (f.style && f.style.size) || "headline", align: (f.style && f.style.align) || "center" };
+  }
+  p.media = media;
+  p.when = row.scheduled_for ? toLocalInput(new Date(row.scheduled_for)) : tomorrowInput();
+  p.mode = row.status === "approved" ? "sched" : "now";
+  state.post = p;
+  $("pb-body").value = p.body;
+  $("pb-card-text").value = p.card.headline;
+  openPostBuilder();
+}
+
+/* ---------------- The Profile Story builder ---------------- */
+function parseStory(text) {
+  const t = String(text || "").trim();
+  if (!t) return [{ title: "Who I am", body: "" }];
+  const pages = [];
+  const parts = t.split(/^##\s+/m);
+  for (const part of parts) {
+    const chunk = part.trim();
+    if (!chunk) continue;
+    const nl = chunk.indexOf("\n");
+    if (parts.length > 1 && nl > 0) pages.push({ title: chunk.slice(0, nl).trim(), body: chunk.slice(nl + 1).trim() });
+    else pages.push({ title: "My story", body: chunk });
+  }
+  return pages.length ? pages : [{ title: "Who I am", body: "" }];
+}
+function serializeStory(pages) {
+  return pages
+    .filter((p) => p.title.trim() || p.body.trim())
+    .map((p) => "## " + (p.title.trim() || "My story") + "\n" + p.body.trim())
+    .join("\n\n")
+    .slice(0, 5000);
+}
+function openStory() {
+  const current = state.live ? (myProfile().story || "") : fxStory;
+  state.storyPages = parseStory(current);
+  renderStory();
+  show("scr-story");
+}
+function renderStory() {
+  $("story-dots").innerHTML = state.storyPages.map(() => "<i></i>").join("");
+  $("story-pages").innerHTML = state.storyPages.map((p, i) =>
+    '<div class="storypage" data-page="' + i + '">' +
+    '<label class="f" style="margin-top:0">Page ' + (i + 1) + ' title</label>' +
+    '<input class="f" data-field="title" value="' + esc(p.title) + '" maxlength="80">' +
+    '<label class="f">Page ' + (i + 1) + ' words</label>' +
+    '<textarea class="f" data-field="body" rows="4" maxlength="2000">' + esc(p.body) + "</textarea>" +
+    (state.storyPages.length > 1 ? '<div style="margin-top:10px"><button type="button" class="minibtn" data-remove="' + i + '">Remove page</button></div>' : "") +
+    "</div>"
+  ).join("");
+  $("story-pages").querySelectorAll(".storypage").forEach((el) => {
+    const i = Number(el.getAttribute("data-page"));
+    el.querySelectorAll("[data-field]").forEach((input) => {
+      input.addEventListener("input", () => { state.storyPages[i][input.getAttribute("data-field")] = input.value; });
+    });
+    const rm = el.querySelector("[data-remove]");
+    if (rm) rm.addEventListener("click", () => { state.storyPages.splice(i, 1); renderStory(); });
+  });
+}
+async function publishStory() {
+  const text = serializeStory(state.storyPages);
+  try {
+    if (!state.live) { fxStory = text; FX_BOOT.me.profile.story = text; }
+    else {
+      const r = await fn("PATCH", "/api/me/profile", { story: text });
+      if (r && r.profile && state.boot) state.boot.me.profile = r.profile;
+    }
+    toast(text ? "Your story is live on your profile" : "Your story is cleared");
+    renderHome();
+    show("scr-home");
+  } catch (e) { toast(friendlyErr(e)); }
+}
+async function clearStory() {
+  state.storyPages = [{ title: "Who I am", body: "" }];
+  try {
+    if (!state.live) { fxStory = ""; FX_BOOT.me.profile.story = ""; }
+    else {
+      const r = await fn("PATCH", "/api/me/profile", { story: "" });
+      if (r && r.profile && state.boot) state.boot.me.profile = r.profile;
+    }
+    toast("Your story is cleared. Your profile works fully without one.");
+    renderHome();
+    show("scr-home");
+  } catch (e) { toast(friendlyErr(e)); }
+}
+
+/* ---------------- My drafts ---------------- */
+async function openDrafts() {
+  let rows = [];
+  try {
+    if (!state.live) rows = fxDrafts.slice();
+    else {
+      const c = await fn("GET", "/api/me/content");
+      rows = (c.drafts || []).concat(c.scheduled || []);
+    }
+  } catch (e) { toast(friendlyErr(e)); }
+  state.drafts = rows;
+  $("draft-list").innerHTML = rows.length ? "" : '<div class="card empty">No drafts yet. Start a post and it saves here as you build.</div>';
+  rows.forEach((row) => {
+    const b = document.createElement("button");
+    b.className = "draftrow";
+    b.setAttribute("data-draft", row.id);
+    const count = Array.isArray(row.media) ? row.media.length : 0;
+    b.innerHTML = '<span style="font-size:20px">&#128221;</span><span class="grow"><b>' +
+      esc((row.body || "Untitled draft").slice(0, 60)) + '</b><span>' +
+      (row.status === "approved" ? "Scheduled" : "Draft") + " · " + esc(plainWhen(row.scheduled_for)) +
+      (count ? " · " + count + (count === 1 ? " photo or video" : " photos and videos") : "") +
+      '</span></span><span class="pill">' + esc(row.status) + "</span>";
+    b.addEventListener("click", () => loadDraftRow(row));
+    $("draft-list").appendChild(b);
+  });
+  show("scr-drafts");
+}
+
+/* ---------------- Boot ---------------- */
+function parseHandoff() {
+  const h = window.location.hash || "";
+  if (!h.startsWith("#draft=")) return;
+  try {
+    const raw = h.slice("#draft=".length).replace(/-/g, "+").replace(/_/g, "/");
+    const json = decodeURIComponent(escape(atob(raw)));
+    state.handoff = JSON.parse(json);
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+  } catch (e) { /* a malformed handoff is ignored, never fatal */ }
+}
+function init() {
+  state.live = !!(DEPLOY.supabaseUrl && DEPLOY.supabaseAnonKey && DEPLOY.apiBase);
+  $("mode-note").textContent = state.live ? "" : "Preview mode: demo content, nothing is sent anywhere.";
+  parseHandoff();
+  renderDemo();
+  document.querySelectorAll("[data-back]").forEach((b) =>
+    b.addEventListener("click", () => show(b.getAttribute("data-back"))));
+  $("demo-login").addEventListener("click", () => show("scr-login"));
+  $("li-go").addEventListener("click", doLogin);
+  $("home-logout").addEventListener("click", doLogout);
+  /* Post builder wiring */
+  $("pb-aud-me").addEventListener("click", () => setAudience("me"));
+  $("pb-aud-official").addEventListener("click", () => setAudience("official"));
+  $("pb-card-toggle").addEventListener("click", () => { state.post.card.on = !state.post.card.on; renderPostBuilder(); markDirty(); });
+  $("pb-card-text").addEventListener("input", () => { state.post.card.headline = $("pb-card-text").value; renderPreview(); markDirty(); });
+  $("pb-size-headline").addEventListener("click", () => { state.post.card.size = "headline"; renderPostBuilder(); markDirty(); });
+  $("pb-size-body").addEventListener("click", () => { state.post.card.size = "body"; renderPostBuilder(); markDirty(); });
+  $("pb-align-left").addEventListener("click", () => { state.post.card.align = "left"; renderPostBuilder(); markDirty(); });
+  $("pb-align-center").addEventListener("click", () => { state.post.card.align = "center"; renderPostBuilder(); markDirty(); });
+  $("pb-align-right").addEventListener("click", () => { state.post.card.align = "right"; renderPostBuilder(); markDirty(); });
+  $("pb-body").addEventListener("input", () => { state.post.body = $("pb-body").value; renderPreview(); markDirty(); });
+  $("pb-media-add").addEventListener("click", () => {
+    const url = $("pb-media-url").value.trim();
+    if (!url) { toast("Paste a photo or video link first"); return; }
+    if (!/^https?:\/\//.test(url)) { toast("That link needs to start with http or https"); return; }
+    addMedia({ kind: $("pb-media-kind").value, url, alt: $("pb-media-alt").value.trim() || undefined });
+    $("pb-media-url").value = "";
+    $("pb-media-alt").value = "";
+  });
+  $("pb-sweeter").addEventListener("click", () => { state.post.sweeter = !state.post.sweeter; renderPostBuilder(); markDirty(); });
+  $("pb-mode-now").addEventListener("click", () => { state.post.mode = "now"; renderPostBuilder(); });
+  $("pb-mode-sched").addEventListener("click", () => { state.post.mode = "sched"; renderPostBuilder(); });
+  $("pb-tomorrow").addEventListener("click", () => { state.post.when = tomorrowInput(); renderPostBuilder(); });
+  $("pb-when").addEventListener("change", () => { state.post.when = $("pb-when").value; renderPostBuilder(); });
+  $("pb-primary").addEventListener("click", () => { if (state.post.mode === "sched") saveSchedule(); else savePostNow(); });
+  $("pb-draft").addEventListener("click", () => saveDraft(true));
+  $("pb-reset").addEventListener("click", () => { resetBuilder(); renderPostBuilder(); toast("Builder cleared"); });
+  /* Story wiring */
+  $("story-add").addEventListener("click", () => { state.storyPages.push({ title: "", body: "" }); renderStory(); });
+  $("story-publish").addEventListener("click", publishStory);
+  $("story-clear").addEventListener("click", clearStory);
+  show("scr-demo");
+  if ("serviceWorker" in navigator) { try { navigator.serviceWorker.register("./sw.js"); } catch (e) { /* non-fatal */ } }
+}
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
