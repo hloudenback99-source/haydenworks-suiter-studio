@@ -324,6 +324,11 @@
   <div class="wrap">
     <div class="topbar"><button class="backbtn" data-back="scr-home" aria-label="Back">&#8592;</button><h2 style="margin:0;font-size:21px">Profile story</h2></div>
     <div class="card" style="margin-bottom:14px">
+      <div id="story-target-wrap" style="display:none">
+        <label class="f" style="margin-top:0" for="story-target">Story for</label>
+        <select class="f" id="story-target"></select>
+        <p class="muted small" style="margin:6px 0 12px">Every Taste service carries its own story, built the same way as your profile story. Pick one to write it here.</p>
+      </div>
       <p class="muted small" style="margin:0">Your story introduces the person or business behind your profile, one page at a time. It is optional: your profile works fully without one.</p>
       <div class="dots" id="story-dots"></div>
       <div id="story-pages" style="margin-top:12px"></div>
@@ -1146,9 +1151,35 @@ function serializeStory(pages) {
     .join("\n\n")
     .slice(0, 5000);
 }
+function tasteServices() {
+  return (state.boot && state.boot.taste_services) || [];
+}
+function storyTargetStory() {
+  if (state.storyTarget && state.storyTarget !== "profile") {
+    const svc = tasteServices().find((sv) => sv.id === state.storyTarget);
+    return svc ? (svc.story || "") : "";
+  }
+  return state.live ? (myProfile().story || "") : fxStory;
+}
 function openStory() {
-  const current = state.live ? (myProfile().story || "") : fxStory;
-  state.storyPages = parseStory(current);
+  state.storyTarget = "profile";
+  const wrap = $("story-target-wrap");
+  const sel = $("story-target");
+  const svcs = tasteServices();
+  if (svcs.length) {
+    sel.innerHTML = '<option value="profile">My profile</option>' + svcs.map((sv) =>
+      '<option value="' + esc(sv.id) + '">' + esc(sv.name) + "</option>").join("");
+    wrap.style.display = "";
+    sel.value = "profile";
+    sel.onchange = () => {
+      state.storyTarget = sel.value;
+      state.storyPages = parseStory(storyTargetStory());
+      renderStory();
+    };
+  } else {
+    wrap.style.display = "none";
+  }
+  state.storyPages = parseStory(storyTargetStory());
   renderStory();
   show("scr-story");
 }
@@ -1175,6 +1206,18 @@ function renderStory() {
 async function publishStory() {
   const text = serializeStory(state.storyPages);
   try {
+    if (state.storyTarget && state.storyTarget !== "profile") {
+      const svc = tasteServices().find((sv) => sv.id === state.storyTarget);
+      if (!state.live) { if (svc) svc.story = text; }
+      else {
+        await fn("PATCH", "/api/me/taste/services/" + encodeURIComponent(state.storyTarget), { story: text });
+        if (svc) svc.story = text;
+      }
+      toast(text ? "This service story is live on your storefront" : "This service story is cleared");
+      renderHome();
+      show("scr-home");
+      return;
+    }
     if (!state.live) { fxStory = text; FX_BOOT.me.profile.story = text; }
     else {
       const r = await fn("PATCH", "/api/me/profile", { story: text });
@@ -1188,6 +1231,18 @@ async function publishStory() {
 async function clearStory() {
   state.storyPages = [{ title: "Who I am", body: "" }];
   try {
+    if (state.storyTarget && state.storyTarget !== "profile") {
+      const svc = tasteServices().find((sv) => sv.id === state.storyTarget);
+      if (!state.live) { if (svc) svc.story = ""; }
+      else {
+        await fn("PATCH", "/api/me/taste/services/" + encodeURIComponent(state.storyTarget), { story: "" });
+        if (svc) svc.story = "";
+      }
+      toast("This service story is cleared. The service works fully without one.");
+      renderHome();
+      show("scr-home");
+      return;
+    }
     if (!state.live) { fxStory = ""; FX_BOOT.me.profile.story = ""; }
     else {
       const r = await fn("PATCH", "/api/me/profile", { story: "" });
