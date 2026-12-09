@@ -384,9 +384,9 @@
      be reviewed before the function is wired.
    ================================================================ */
 const DEPLOY = {
-  supabaseUrl: "https://fafowzslfscgtahqokpu.supabase.co",
-  supabaseAnonKey: "sb_publishable_PNEFTDNzwf0b5Waecour_w_GMhFV12t",
-  apiBase: "https://fafowzslfscgtahqokpu.supabase.co/functions/v1/suiter-stays"
+  supabaseUrl: "https://cepslyfnpoahulkqprqo.supabase.co",
+  supabaseAnonKey: "sb_publishable_p5g2nOGkA2IAKr14JfY9IQ_OYY9-A7j",
+  apiBase: "https://cepslyfnpoahulkqprqo.supabase.co/functions/v1/suiter-stays"
 };
 
 const $ = (id) => document.getElementById(id);
@@ -487,7 +487,10 @@ function toast(msg) {
   const t = $("toast"); t.textContent = msg; t.style.display = "block";
   clearTimeout(toast._h); toast._h = setTimeout(() => { t.style.display = "none"; }, 3600);
 }
-function friendlyErr(e) { return (e && e.message) || "Something went wrong"; }
+function friendlyErr(e) {
+  if (e && e.code === "account_not_bootstrapped") return "Your account setup is not finished yet. Open Feeds to finish setting up your account, then come back here.";
+  return (e && e.message) || "Something went wrong";
+}
 
 /* ---------------- Navigation ---------------- */
 function show(id) {
@@ -624,6 +627,11 @@ async function liveEnter(session) {
   try {
     boot = await fn("GET", "/api/studio/bootstrap");
   } catch (e) {
+    if (e.code === "account_not_bootstrapped") {
+      toast("Your account setup is not finished yet. Open Feeds to finish setting up your account, then come back here.");
+      show("scr-demo");
+      return;
+    }
     if (e.status === 403) {
       toast("Create your account on Feeds first; Studio opens with the same login once it exists.");
       show("scr-demo");
